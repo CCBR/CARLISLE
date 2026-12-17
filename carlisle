@@ -31,7 +31,7 @@ tools_specific_yaml="tools_biowulf.yaml"
 # essential files
 # these are relative to the workflows' base folder
 # these are copied into the WORKDIR
-ESSENTIAL_FILES="config/config.yaml config/samples.tsv config/contrasts.tsv config/fqscreen_config.conf config/multiqc_config.yaml config/rpackages.csv"
+ESSENTIAL_FILES="config/config.yaml config/samples.tsv config/contrasts.tsv config/fqscreen_config.conf config/multiqc_config.yaml"
 ESSENTIAL_FOLDERS="workflow/scripts"
 
 # ## setting PIPELINE_HOME
@@ -104,10 +104,9 @@ function init() {
   if [[ ! -d $WORKDIR/config ]]; then mkdir $WORKDIR/config; fi
   for f in $ESSENTIAL_FILES; do
     echo "Copying essential file: $f"
-    fbn=$(basename $f)
-    cat ${PIPELINE_HOME}/$f |\
-      envsubst '$PIPELINE_HOME $WORKDIR $PIPELINE_VERSION' \
-      > $WORKDIR/config/$fbn
+    fbn=$(basename "$f")
+    envsubst '$PIPELINE_HOME $WORKDIR $PIPELINE_VERSION' \
+      < "$PIPELINE_HOME/$f" > "$WORKDIR/config/$fbn"
   done
 
   # rename config dependent on partition used
@@ -509,13 +508,14 @@ function main(){
   EXPORT_SING_CACHE_DIR_CMD="export SINGULARITY_CACHEDIR=\"${SING_CACHE_DIR}\""
   echo "Snakemake scheduler limits: -j ${MAX_JOBS}, --max-jobs-per-second ${MAX_JOBS_PER_SECOND}, --max-status-checks-per-second ${MAX_STATUS_CHECKS_PER_SECOND}"
 
+  # Call init and reset directly so errexit applies inside them.
   case $RUNMODE in
-    init) init && exit 0;;
+    init) init;;
     dryrun) dryrun && exit 0;;
     unlock) unlock && exit 0;;
     run) runslurm && exit 0;;
     runlocal) runlocal && exit 0;;
-    reset) reset && exit 0;;
+    reset) reset;;
     runtest) runtest && exit 0;;
     rescript) rescript && exit 0;;               # hidden option for debugging
     printbinds) printbinds && exit 0;;           # hidden option
