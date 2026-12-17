@@ -1,5 +1,7 @@
 ## CARLISLE development version
 
+- Stop `carlisle -m=init` from reporting a missing `rpackages.csv` and creating an empty copy in the working directory. (#282, @kelly-sovacool)
+
 ## CARLISLE 2.8.1
 
 - Pin `ccbr_tools` to v0.7. (#272, @kelly-sovacool)
