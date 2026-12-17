@@ -49,6 +49,7 @@ For cluster execution (`run`, `runtest`), CARLISLE uses scheduler-safe Snakemake
 
 - **`init` (required)** – Initializes the working directory by copying configuration, manifest, and Snakefiles into place. This step must be performed before any other pipeline action.
 
+  - If setup fails (for example, because a required template is missing), `init` stops and exits with a nonzero status. Do not proceed with a partially initialized working directory.
   - Use the `-f` or `--force` flag to reinitialize an existing directory.
 
 - **`dryrun` (optional)** – Performs a non-executing validation of the Snakemake DAG, checking for syntax issues, missing files, or permission problems before a full run.
