@@ -47,3 +47,43 @@ jobs:
           module() { :; }
           export -f module
           ./carlisle -m=dryrun -w="$workdir" -c="$cache"
+      - name: Lint Snakemake workflow
+        continue-on-error: true
+        shell: micromamba-shell {0}
+        run: |
+          workdir="$RUNNER_TEMP/carlisle_test"
+          snakemake --lint \
+            --snakefile "$PWD/workflow/Snakefile" \
+            --directory "$workdir" \
+            --configfile "$workdir/config/config.yaml"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mamba-org/setup-micromamba@v3
+        with:
+          environment-name: test
+          cache-environment: true
+          condarc: |
+            channels:
+              - conda-forge
+          create-args: >-
+            python=3.11
+            pytest
+      - name: Run pytest
+        shell: micromamba-shell {0}
+        run: python -m pytest tests
+
+  build-status:
+    runs-on: ubuntu-latest
+    needs: [dryrun, test]
+    if: always()
+    steps:
+      - name: Require all build jobs to pass
+        env:
+          DRYRUN_RESULT: ${{ needs.dryrun.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+        run: |
+          printf 'Dry run: %s\nPytest: %s\n' "$DRYRUN_RESULT" "$TEST_RESULT"
+          [[ "$DRYRUN_RESULT" == "success" && "$TEST_RESULT" == "success" ]]
