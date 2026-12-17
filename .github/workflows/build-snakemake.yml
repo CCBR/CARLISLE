@@ -36,8 +36,8 @@ jobs:
           workdir="$RUNNER_TEMP/carlisle_test"
           cache="$RUNNER_TEMP/singularity"
           ./carlisle -m=init -w="$workdir" -c="$cache"
-          sed "s|PIPELINE_HOME|$PWD|g" .test/samples.test.tsv > "$workdir/config/samples.tsv"
-          cp .test/contrasts.test.tsv "$workdir/config/contrasts.tsv"
+          sed "s|PIPELINE_HOME|$PWD|g" tests/data/samples.test.tsv > "$workdir/config/samples.tsv"
+          cp tests/data/contrasts.test.tsv "$workdir/config/contrasts.tsv"
 
           # A dry run needs the reference paths to exist, not the full hg38 files.
           mkdir -p "$RUNNER_TEMP/hg38"

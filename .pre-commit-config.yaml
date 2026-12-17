@@ -12,7 +12,8 @@ exclude: |
       ^resources/blacklistbed|
       ^resources/cCREs|
       ^resources/spikein|
-      ^resources/tss_bed
+      ^resources/tss_bed|
+      ^tests/data/
    )
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

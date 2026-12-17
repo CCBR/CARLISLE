@@ -230,8 +230,8 @@ function runtest() {
   module load $SNAKEMAKE_VERSION
   module load $SINGULARITY_VERSION
   check_essential_files
-  sed -e "s/PIPELINE_HOME/${PIPELINE_HOME//\//\\/}/g" ${PIPELINE_HOME}/.test/samples.test.tsv > $WORKDIR/config/samples.tsv
-  cp ${PIPELINE_HOME}/.test/contrasts.test.tsv $WORKDIR/config/contrasts.tsv
+  sed -e "s/PIPELINE_HOME/${PIPELINE_HOME//\//\\/}/g" ${PIPELINE_HOME}/tests/data/samples.test.tsv > $WORKDIR/config/samples.tsv
+  cp ${PIPELINE_HOME}/tests/data/contrasts.test.tsv $WORKDIR/config/contrasts.tsv
   check_essential_files
   run "--dry-run" && echo "Dry-run was successful .... starting slurm execution"
   runslurm
