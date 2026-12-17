@@ -32,7 +32,7 @@ def get_paths(config_filename, samples_filename):
     ]
     paths.update({config[key] for key in conf_keys if key in config})
     paths.update(config["reference"][config["genome"]].values())
-    paths.update(config["spikein_reference"][config["spikein_genome"]].values())
+    paths.add(config["spikein_reference"][config["spikein_genome"]]["fa"])
 
     with open(samples_filename, "r") as samples_file:
         next(samples_file)  # skip header
