@@ -48,7 +48,7 @@ run_contrasts: true
 
 CARLISLE supports spike-in normalization using reference genomes such as _E. coli_ or _Drosophila melanogaster_. The parameter `spikein_genome` selects an entry in `spikein_reference`. Each entry specifies the FASTA path (`fa`) and can include an optional `description` identifying the strain or assembly.
 
-The bundled _E. coli_ reference is K-12 substrain MG1655 ([RefSeq assembly GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/), ASM584v2). Use `ecoli` for spike-in DNA that specifies this strain.
+Example for _E. coli_ spike-in:
 
 ```yaml
 run_contrasts: true
