@@ -24,6 +24,7 @@ jobs:
             channels:
               - conda-forge
               - bioconda
+          # Match the Python bundled with Biowulf's snakemake/7 module.
           create-args: >-
             python=3.11
             snakemake=7.32.4
@@ -69,7 +70,7 @@ jobs:
             channels:
               - conda-forge
           create-args: >-
-            python=3.11
+            python=3.14
             pytest
       - name: Run pytest
         shell: micromamba-shell {0}
