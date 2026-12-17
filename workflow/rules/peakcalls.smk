@@ -503,7 +503,7 @@ rule seacr_stringent:
         treat_bed={params.bg_path}/${{treatment}}.{params.dupstatus}.bedgraph
 
         if [[ "$control" == "nocontrol" ]]; then
-            # Control-free mode: use the {qthresholds} wildcard value as the
+            # Control-free mode: use the qthresholds wildcard value as the
             # numeric SEACR threshold so that each output directory name
             # reflects the threshold that was actually applied.
             SEACR.sh --bedgraph ${{treat_bed}} \\
@@ -614,7 +614,7 @@ rule seacr_relaxed:
             treat_bed={params.bg_path}/${{treatment}}.{params.dupstatus}.bedgraph
 
             if [[ "$control" == "nocontrol" ]]; then
-                # Control-free mode: use the {qthresholds} wildcard value as the
+                # Control-free mode: use the qthresholds wildcard value as the
                 # numeric SEACR threshold so that each output directory name
                 # reflects the threshold that was actually applied.
                 SEACR.sh --bedgraph ${{treat_bed}} \\
