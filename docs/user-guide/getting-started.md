@@ -81,20 +81,14 @@ Check which version is currently active:
 
 ```bash
 carlisle --version
-[+] Loading singularity  X.Y.Z  on cn####
-[+] Loading snakemake  7.32.4
-Snakemake version: 7.32.4
-Singularity version: X.Y.Z
 Pipeline Dir: /vf/users/CCBR_Pipeliner/Pipelines/CARLISLE/.vX.Y.Z
 Version: X.Y.Z
 ```
 
-> The version output includes Snakemake and Singularity version diagnostics to help confirm the environment is loaded correctly before submitting jobs.
+> A CARLISLE dry run loads Snakemake and Apptainer and prints their versions. Snakemake 7 uses the `singularity` compatibility command provided by the Apptainer module.
 
 ```
 carlisle --help
-[+] Loading singularity  X.Y.Z  on cn####
-[+] Loading snakemake  7.32.4
 Pipeline Dir: /vf/users/CCBR_Pipeliner/Pipelines/CARLISLE/.vX.Y.Z
 /spin1/home/linux/kopardevn/carlisle
   --> run CARLISLE

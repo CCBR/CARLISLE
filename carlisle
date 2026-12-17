@@ -10,7 +10,7 @@
 # DISCLAIMER: This wrapper only works on BIOWULF
 
 SNAKEMAKE_VERSION="snakemake/7"
-SINGULARITY_VERSION="singularity"
+APPTAINER_MODULE="apptainer"
 # Snakemake --rerun-triggers options: mtime, params, input, software-env, code
 RERUN_TRIGGERS="mtime"
 MAX_JOBS="${CARLISLE_MAX_JOBS:-100}"
@@ -179,7 +179,7 @@ function controlcheck(){
 function dryrun() {
 # Dry-run
   runcheck
-  module load $SINGULARITY_VERSION
+  module load "$APPTAINER_MODULE"
   controlcheck
 
   if [ ! -d ${WORKDIR}/logs/dryrun/ ]; then mkdir ${WORKDIR}/logs/dryrun/; fi
@@ -201,7 +201,7 @@ function dryrun() {
 function unlock() {
 # Unlock the workdir if previous snakemake run ended abruptly
   runcheck
-  module load $SINGULARITY_VERSION
+  module load "$APPTAINER_MODULE"
   run "--unlock"
 }
 
@@ -216,7 +216,7 @@ function runlocal() {
   runcheck
   set_singularity_binds
   if [ "$SLURM_JOB_ID" == "" ];then err "runlocal can only be done on an interactive node"; fi
-  module load $SINGULARITY_VERSION
+  module load "$APPTAINER_MODULE"
   echo "========================================"
   echo "Singularity/Apptainer Cache Directory: $SING_CACHE_DIR"
   echo "SINGULARITY_CACHEDIR will be set to: $SING_CACHE_DIR"
@@ -228,7 +228,7 @@ function runlocal() {
 
 function runtest() {
   module load $SNAKEMAKE_VERSION
-  module load $SINGULARITY_VERSION
+  module load "$APPTAINER_MODULE"
   check_essential_files
   sed -e "s/PIPELINE_HOME/${PIPELINE_HOME//\//\\/}/g" ${PIPELINE_HOME}/.test/samples.test.tsv > $WORKDIR/config/samples.tsv
   cp ${PIPELINE_HOME}/.test/contrasts.test.tsv $WORKDIR/config/contrasts.tsv
@@ -240,7 +240,7 @@ function runtest() {
 function runslurm() {
 # Submit the execution of the pipeline to the biowulf job scheduler (slurm)
   runcheck
-  module load $SINGULARITY_VERSION
+  module load "$APPTAINER_MODULE"
   set_singularity_binds
   echo "========================================"
   echo "Singularity/Apptainer Cache Directory: $SING_CACHE_DIR"
@@ -366,7 +366,7 @@ function run() {
 #SBATCH --cpus-per-task=2
 
     module load $SNAKEMAKE_VERSION
-    module load $SINGULARITY_VERSION
+    module load "$APPTAINER_MODULE"
 
     cd \$SLURM_SUBMIT_DIR
 

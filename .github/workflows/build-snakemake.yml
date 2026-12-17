@@ -45,7 +45,12 @@ jobs:
           sed -i "s|/data/CCBR_Pipeliner/db/PipeDB/Indices/hg38_basic|$RUNNER_TEMP/hg38|" "$workdir/config/config.yaml"
 
           # Snakemake and Apptainer are already on PATH; no Biowulf modules are needed.
-          module() { :; }
+          module() {
+            case "$*" in
+              "load snakemake/7" | "load apptainer") ;;
+              *) printf 'Unexpected module command: %s\n' "$*" >&2; exit 1 ;;
+            esac
+          }
           export -f module
           ./carlisle -m=dryrun -w="$workdir" -c="$cache"
       - name: Lint Snakemake workflow
