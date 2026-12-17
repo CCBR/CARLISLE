@@ -1,5 +1,6 @@
 ## CARLISLE development version
 
+- Load the `apptainer` module directly on Biowulf instead of relying on the legacy `singularity` module name. (#283, @kelly-sovacool)
 - Stop `carlisle -m=init` from reporting a missing `rpackages.csv` and creating an empty copy in the working directory. (#282, @kelly-sovacool)
 - Make `carlisle -m=init` and `carlisle -m=reset` exit with an error when initialization fails. (#282, @kelly-sovacool)
 - Fix a `NameError` for `qthresholds` that made runs fail whenever `seacr_stringent` or `seacr_relaxed` was in `peaktype`. (#281, @kelly-sovacool)
