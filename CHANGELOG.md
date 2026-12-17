@@ -1,5 +1,7 @@
 ## CARLISLE development version
 
+- Fix a `NameError` for `qthresholds` that made runs fail whenever `seacr_stringent` or `seacr_relaxed` was in `peaktype`. (#281, @kelly-sovacool)
+
 ## CARLISLE 2.8.1
 
 - Pin `ccbr_tools` to v0.7. (#272, @kelly-sovacool)
