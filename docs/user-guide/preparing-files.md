@@ -46,7 +46,7 @@ run_contrasts: true
 
 ### Spike-in Controls
 
-CARLISLE supports spike-in normalization using reference genomes such as _E. coli_ or _Drosophila melanogaster_. The parameter `spikein_genome` defines the spike-in species, and `spikein_reference` provides the corresponding FASTA path.
+CARLISLE supports spike-in normalization using reference genomes such as _E. coli_ or _Drosophila melanogaster_. The parameter `spikein_genome` selects an entry in `spikein_reference`. Each entry specifies the FASTA path (`fa`) and can include an optional `description` identifying the strain or assembly.
 
 Example for _E. coli_ spike-in:
 
@@ -56,7 +56,8 @@ norm_method: "spikein"
 spikein_genome: "ecoli"
 spikein_reference:
   ecoli:
-    fa: "PIPELINE_HOME/resources/spikein/Ecoli_GCF_000005845.2_ASM584v2_genomic.fna"
+    fa: "$PIPELINE_HOME/resources/spikein/Ecoli_GCF_000005845.2_ASM584v2_genomic.fna"
+    description: "Escherichia coli str. K-12 substr. MG1655, complete genome"
 ```
 
 Example for _Drosophila_ spike-in:
@@ -68,6 +69,7 @@ spikein_genome: "drosophila"
 spikein_reference:
   drosophila:
     fa: "/fdb/igenomes/Drosophila_melanogaster/UCSC/dm6/Sequence/WholeGenomeFasta/genome.fa"
+    description: "Drosophila melanogaster, UCSC dm6 assembly"
 ```
 
 Example for _Saccharomyces cerevisiae_ spike-in:
@@ -78,6 +80,7 @@ spikein_genome: "saccharomyces"
 spikein_reference:
   saccharomyces:
     fa: "$PIPELINE_HOME/resources/spikein/S_cer_S288C_R64.fna"
+    description: "Saccharomyces cerevisiae strain S288C, R64 assembly"
 ```
 
 If spike-ins are unavailable or insufficient, normalization can alternatively be performed based on library size. Recommended workflow:
